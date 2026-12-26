@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170b18">
+<meta name="description" content="写给梦梦的一份心意。">
+<title>梦梦 · 心动来信</title>
+<style>
+:root{--pink:#ff9fca;--rose:#ff5d9c;--cream:#fff1ed}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#170b18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{min-height:100svh}
+.scene{position:relative;isolation:isolate;width:100%;height:100svh;min-height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#71334f 0,#32172b 40%,#170b18 78%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,5,15,.18),rgba(15,5,14,.06) 38%,#170b18 100%)}
+.glow{position:absolute;width:85vw;height:85vw;max-width:560px;max-height:560px;left:50%;top:29%;transform:translate(-50%,-50%);border-radius:50%;background:#ff8dbd25;filter:blur(48px);z-index:-1}
+.photo-frame{position:absolute;top:5.5%;left:50%;transform:translateX(-50%);width:min(78vw,390px);height:min(58svh,570px);padding:7px;border-radius:48% 48% 28px 28px;background:linear-gradient(145deg,#ffe5ed,#d77a9f 45%,#6b344d);box-shadow:0 22px 75px #0008,0 0 34px #ff8ebd35;overflow:hidden}
+.photo-frame:after{content:"";position:absolute;inset:7px;border:1px solid #fff8;border-radius:inherit;pointer-events:none}
+.portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;border-radius:inherit;filter:saturate(.94) contrast(1.02)}
+.photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#170b1840 80%,#170b18 100%);pointer-events:none}
+.content{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));padding:0 25px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:5px;color:#ffd5e5;text-transform:uppercase;margin-bottom:10px;text-shadow:0 0 14px #ff8ab8}
+h1{font-family:"Songti SC","STSong",serif;font-size:clamp(34px,10vw,52px);font-weight:500;letter-spacing:8px;margin:0 0 8px;color:#fff2f5;text-shadow:0 4px 25px #ff8ab877}
+.subtitle{font-family:"Songti SC","STSong",serif;font-size:14px;letter-spacing:3px;color:#f8cbdc;margin-bottom:19px}
+.message{max-width:340px;margin:0 auto 20px;font-family:"Songti SC","STSong",serif;font-size:14px;line-height:1.95;letter-spacing:1px;color:#f9e6ec;text-shadow:0 2px 10px #0008}
+.action{appearance:none;border:1px solid #ffd2e4a8;border-radius:999px;padding:13px 31px;background:linear-gradient(120deg,#f8a5c5,#d95d91);color:#fff;font-size:14px;letter-spacing:3px;box-shadow:0 8px 30px #ed6c9c55,inset 0 1px 0 #fff9;min-width:190px}
+.action:active{transform:scale(.97)}
+.signature{margin-top:12px;font-size:10px;letter-spacing:3px;color:#ffd5e5;text-shadow:0 0 12px #ff74ac}
+.hint{margin-top:9px;font-size:10px;letter-spacing:2px;color:#c99aaf}
+.heart{position:absolute;pointer-events:none;animation:floatUp var(--dur,5s) linear forwards;opacity:0;color:#ffb3d0;text-shadow:0 0 15px #ff579b}
+@keyframes floatUp{0%{transform:translate3d(0,15px,0) scale(.5) rotate(-12deg);opacity:0}12%{opacity:.9}100%{transform:translate3d(var(--drift,20px),-110vh,0) scale(1.2) rotate(30deg);opacity:0}}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe4ef;box-shadow:0 0 12px 4px #ff85b8;pointer-events:none;animation:twinkle 2.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:28px;background:#130813d9;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:.45s;z-index:5}
+.overlay.show{opacity:1;visibility:visible}
+.letter{position:relative;width:min(100%,390px);padding:34px 25px 29px;border:1px solid #ffd2e45c;border-radius:22px;background:linear-gradient(155deg,#54283f,#281526);box-shadow:0 20px 80px #0009;text-align:center}
+.letter:before{content:"♡";display:block;font-size:28px;color:#ffb4d1;margin-bottom:14px}
+.letter h2{font-family:"Songti SC",serif;font-weight:400;font-size:26px;letter-spacing:5px;margin:0 0 18px;color:#ffe7ef}
+.letter p{font-family:"Songti SC",serif;font-size:15px;line-height:2.15;letter-spacing:1px;color:#f8dce7;margin:0}
+.close{margin-top:24px;border:1px solid #ffd2e477;border-radius:99px;background:transparent;color:#ffe5ee;padding:9px 25px;letter-spacing:2px}
+@media(max-height:740px){.photo-frame{top:3%;height:49svh;width:min(68vw,330px)}.content{bottom:max(17px,env(safe-area-inset-bottom))}.message{margin-bottom:13px;line-height:1.75}.subtitle{margin-bottom:12px}}
+@media(min-width:700px){.photo-frame{height:min(58svh,600px);width:min(34vw,410px)}.content{bottom:35px}}
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+<div class="glow"></div>
+<div class="photo-frame"><img class="portrait" src="./portrait.webp" alt="梦梦" /><div class="photo-shade"></div></div>
+<div class="content">
+<div class="eyebrow">A LITTLE NOTE FOR YOU</div>
+<h1>梦梦</h1>
+<div class="subtitle">你出现的瞬间，心动有了名字</div>
+<p class="message">人海很大，遇见很奇妙。<br>想把温柔的目光、真诚的喜欢，<br>还有每一个怦然心动的瞬间，<br>都悄悄写给你。</p>
+<button class="action" id="openLetter">打开这封心意</button>
+<div class="signature">WITH LOVE · YANGFEI</div>
+<div class="hint">轻触屏幕，让喜欢慢慢绽放</div>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="写给梦梦的信">
+<div class="letter">
+<h2>致 梦梦</h2>
+<p>如果心动有声音，<br>大概就是见到你时，<br>心里轻轻响起的那一声。<br><br>愿你被温柔以待，<br>愿每一个平凡的日子，<br>都有值得微笑的小小惊喜。<br><br>而我想做那个，<br>认真珍惜你的人。</p>
+<button class="close" id="closeLetter">把心意收好</button>
+</div>
+</div>
+</main>
+<script>
+(function(){
+const scene=document.getElementById('scene'),overlay=document.getElementById('overlay');
+function heart(x,y){
+ const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧','💗'][Math.floor(Math.random()*4)];
+ h.style.left=x+'px';h.style.top=y+'px';h.style.fontSize=(13+Math.random()*19)+'px';h.style.setProperty('--dur',(3.8+Math.random()*2.8)+'s');h.style.setProperty('--drift',((Math.random()-.5)*110)+'px');scene.appendChild(h);setTimeout(()=>h.remove(),7000);
+}
+for(let i=0;i<22;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*72)+'%';s.style.animationDelay=(Math.random()*3)+'s';scene.appendChild(s)}
+setInterval(()=>heart(Math.random()*innerWidth,innerHeight+15),900);
+scene.addEventListener('pointerdown',e=>{if(e.target.closest('button,.overlay'))return;for(let i=0;i<7;i++)setTimeout(()=>heart(e.clientX+(Math.random()-.5)*60,e.clientY+(Math.random()-.5)*30),i*65)});
+document.getElementById('openLetter').addEventListener('click',()=>overlay.classList.add('show'));
+document.getElementById('closeLetter').addEventListener('click',()=>overlay.classList.remove('show'));
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('show')});
+})();
+</script>
+</body>
+</html>
